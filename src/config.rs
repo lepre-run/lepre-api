@@ -152,7 +152,7 @@ impl Config {
 
 fn environment_integer(name: &str, default: i64) -> Result<i64, anyhow::Error> {
     std::env::var(name)
-        .map_or_else(|_| Ok(default), |value| value.parse())
+        .map_or(Ok(default), |value| value.parse())
         .with_context(|| format!("{name} must be an integer"))
 }
 
