@@ -8,7 +8,7 @@
 
 use aes_gcm::aead::{Aead, Payload};
 use aes_gcm::{Aes256Gcm, KeyInit, Nonce};
-use rand::Rng;
+use rand::RngExt;
 
 /// Which token a ciphertext represents — bound into the AAD so an attacker
 /// cannot swap an access-token ciphertext into a refresh-token slot.

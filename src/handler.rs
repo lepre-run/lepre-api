@@ -544,11 +544,9 @@ fn session_cookie(req: &Request) -> Option<String> {
 }
 
 fn body_bytes(req: &Request) -> &[u8] {
-    match req.body() {
-        Body::Empty => &[],
-        Body::Text(text) => text.as_bytes(),
-        Body::Binary(bytes) => bytes,
-    }
+    // `Body` is `#[non_exhaustive]` in aws_lambda_events 1.x. `AsRef<[u8]>`
+    // covers the current variants and any future encoding the same way.
+    req.body().as_ref()
 }
 
 fn now_seconds() -> i64 {

@@ -1369,7 +1369,12 @@ fn external_pk(provider: ProviderId, external_account_id: &ExternalAccountId) ->
 
 fn session_pk(raw_session: &str) -> String {
     let digest = Sha256::digest(raw_session.as_bytes());
-    format!("SESSION#{digest:x}")
+    // digest 0.11's output array no longer implements `LowerHex`.
+    let hex = digest
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect::<String>();
+    format!("SESSION#{hex}")
 }
 
 fn encrypted(

@@ -7,7 +7,7 @@
 
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use rand::Rng;
+use rand::RngExt;
 
 /// Cookie name used for the OAuth CSRF state.
 pub const STATE_COOKIE_NAME: &str = "lepre_oauth_state";
